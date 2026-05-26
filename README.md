@@ -1,2 +1,2 @@
-# CHATFY-2
+# CHATFY
 web chart
