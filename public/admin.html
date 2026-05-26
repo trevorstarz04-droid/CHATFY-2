@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chatfy - Control Panel</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="app-body">
+    <nav class="sidebar">
+        <h2 class="sidebar-logo" style="color: var(--accent-red);">Author Control</h2>
+        <ul class="nav-links">
+            <li><a href="/home.html">🏠 <span>Back</span></a></li>
+            <li><a href="/admin.html" class="active">👑 <span>Management</span></a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content-page">
+        <h1>Author Control Panel</h1>
+        
+        <section class="admin-section" style="margin-top:25px;">
+            <h2>User Base Profiles & Monetization Outflows</h2>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Username Reference</th>
+                        <th>Geographic Origin Location</th>
+                        <th>Age Group</th>
+                        <th>Current State</th>
+                        <th>Account Moderation Actions</th>
+                        <th>Financial Transactions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminUserTable"></tbody>
+            </table>
+        </section>
+
+        <section class="admin-section">
+            <h2>Flagged Content Activity Audit Log Queue</h2>
+            <div class="flagged-container" id="flaggedContainer"></div>
+        </section>
+    </main>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+</body>
+</html>

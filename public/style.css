@@ -1,0 +1,511 @@
+:root {
+    --bg-dark: #000000;
+    --bg-surface: #121212;
+    --border-color: #262626;
+    --text-main: #f5f5f5;
+    --text-muted: #a8a8a8;
+    --accent-blue: #0095f6;
+    --accent-red: #ed4956;
+    --nav-height: 65px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ==========================================
+   🔑 ONBOARDING & AUTH LAYOUT (ANDROID/WINDOWS)
+   ========================================== */
+.auth-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.auth-container {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 30px 20px;
+    width: 100%;
+    max-width: 360px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.logo-text {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+.auth-form h2 { 
+    margin-bottom: 15px; 
+    font-size: 18px; 
+    color: var(--text-muted); 
+}
+
+.auth-form input, .auth-form select {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0;
+    background: #1c1c1e;
+    border: 1px solid var(--border-color);
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.form-group {
+    text-align: left;
+    margin: 6px 0;
+}
+
+.form-group label { 
+    font-size: 12px; 
+    color: var(--text-muted); 
+    margin-left: 4px; 
+}
+
+.captcha-box {
+    background: #1c1c1e;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 14px;
+    border: 1px dashed var(--border-color);
+}
+
+.btn-primary {
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.toggle-text { 
+    margin-top: 15px; 
+    font-size: 13px; 
+    color: var(--text-muted); 
+}
+
+.toggle-text span { 
+    color: var(--accent-blue); 
+    cursor: pointer; 
+    font-weight: bold; 
+}
+
+.hidden { 
+    display: none !important; 
+}
+
+/* ==========================================
+   💬 APPLICATION CORE LAYOUT STRUCTURE
+   ========================================== */
+.app-body { 
+    display: flex; 
+    flex-direction: column; 
+}
+
+.main-content { 
+    flex: 1; 
+    display: flex; 
+    position: relative; 
+    height: calc(100vh - var(--nav-height)); 
+    width: 100%; 
+    overflow: hidden;
+}
+
+.main-content-page { 
+    flex: 1; 
+    padding: 20px; 
+    overflow-y: auto; 
+}
+
+/* --- BOTTOM TOOLBAR NAVIGATION (MOBILE FIRST FOR ANDROID) --- */
+.sidebar {
+    width: 100%;
+    height: var(--nav-height);
+    background: var(--bg-dark);
+    border-top: 1px solid var(--border-color);
+    order: 2; /* Forces navigation bar to stay fixed at the bottom of phones */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.sidebar-logo { 
+    display: none; 
+}
+
+.nav-links { 
+    display: flex; 
+    width: 100%; 
+    justify-content: space-around; 
+    list-style: none; 
+}
+
+.nav-links a { 
+    color: var(--text-main); 
+    text-decoration: none; 
+    font-size: 22px; 
+    padding: 10px; 
+    display: block; 
+    text-align: center; 
+}
+
+.nav-links a span { 
+    display: none; 
+}
+
+.nav-links a.active { 
+    color: var(--accent-blue); 
+}
+
+/* --- USER LIST FEED PANEL --- */
+.chat-list-pane { 
+    width: 100%; 
+    display: flex; 
+    flex-direction: column; 
+    height: 100%; 
+    background: var(--bg-dark); 
+}
+
+.stories-container { 
+    display: flex; 
+    gap: 12px; 
+    padding: 12px 15px; 
+    overflow-x: auto; 
+    border-bottom: 1px solid var(--border-color); 
+    scrollbar-width: none; 
+}
+
+.stories-container::-webkit-scrollbar { 
+    display: none; 
+}
+
+.story-avatar { 
+    width: 56px; 
+    height: 56px; 
+    background: #262626; 
+    border-radius: 50%; 
+    border: 2px solid var(--accent-blue); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 11px; 
+    font-weight: bold; 
+    flex-shrink: 0; 
+}
+
+.story-avatar.offline { 
+    border-color: var(--border-color); 
+    color: var(--text-muted); 
+}
+
+.search-bar-container { 
+    padding: 10px 15px; 
+}
+
+.search-bar-container input { 
+    width: 100%; 
+    padding: 10px; 
+    background: #3c3cf7; 
+    border: none; 
+    border-radius: 8px; 
+    color: white; 
+    font-size: 14px; 
+}
+
+.threads-list { 
+    flex: 1; 
+    overflow-y: auto; 
+}
+
+.chat-thread { 
+    display: flex; 
+    align-items: center; 
+    padding: 12px 15px; 
+    border-bottom: 1px solid #0a0a0a; 
+    cursor: pointer; 
+}
+
+.avatar-circle { 
+    width: 44px; 
+    height: 44px; 
+    background: #262626; 
+    border-radius: 50%; 
+    margin-right: 12px; 
+    flex-shrink: 0; 
+}
+
+.thread-info { 
+    flex: 1; 
+    min-width: 0; 
+}
+
+.thread-info h4 { 
+    font-size: 14px; 
+    margin-bottom: 3px; 
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+}
+
+.thread-info p { 
+    font-size: 12px; 
+    color: var(--text-muted); 
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+}
+
+/* ==========================================
+   📱 ACTIVE MESSAGE ROOM (SLIDING OVERLAY)
+   ========================================== */
+.chat-window {
+    position: absolute;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: var(--bg-dark);
+    display: flex;
+    flex-direction: column;
+    z-index: 5;
+    transform: translateX(100%); /* Keeps hidden off-screen on Android by default */
+    transition: transform 0.2s ease-in-out;
+}
+
+.chat-window.mobile-open { 
+    transform: translateX(0); /* Slides room smoothly into view when active */
+}
+
+.chat-header { 
+    padding: 10px 15px; 
+    border-bottom: 1px solid var(--border-color); 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    background: var(--bg-surface); 
+}
+
+.mobile-back-btn { 
+    background: none; 
+    border: none; 
+    color: var(--accent-blue); 
+    font-size: 24px; 
+    margin-right: 12px; 
+    cursor: pointer; 
+}
+
+.user-info { 
+    display: flex; 
+    align-items: center; 
+    min-width: 0; 
+}
+
+.user-info h3 { 
+    font-size: 15px; 
+    font-weight: bold; 
+}
+
+.status-text { 
+    font-size: 11px; 
+    color: #2ecc71; 
+    display: block; 
+}
+
+.header-actions button { 
+    background: none; 
+    border: none; 
+    font-size: 18px; 
+    margin-left: 15px; 
+    color: white; 
+    cursor: pointer; 
+}
+
+.message-history { 
+    flex: 1; 
+    padding: 15px; 
+    overflow-y: auto; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 8px; 
+}
+
+.empty-state { 
+    text-align: center; 
+    color: var(--text-muted); 
+    font-size: 13px; 
+    margin: auto; 
+    padding: 0 20px; 
+}
+
+/* --- WHATSAPP BUBBLE STYLES --- */
+.msg { 
+    max-width: 75%; 
+    padding: 10px 14px; 
+    border-radius: 18px; 
+    font-size: 14px; 
+    line-height: 1.4; 
+    word-wrap: break-word; 
+}
+
+.msg.sent { 
+    background-color: var(--accent-blue); 
+    align-self: flex-end; 
+    color: rgba(248, 250, 253, 0); 
+    border-bottom-right-radius: 2px; 
+}
+
+.msg.received { 
+    background-color: #262626; 
+    align-self: flex-start; 
+    color: rgb(6, 59, 231); 
+    border-bottom-left-radius: 2px; 
+}
+
+.message-input-area { 
+    padding: 10px 15px; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    border-top: 1px solid var(--border-color); 
+    background: var(--bg-dark); 
+}
+
+.message-input-area input { 
+    flex: 1; 
+    padding: 11px 15px; 
+    background: #1c1c1e; 
+    border: 1px solid var(--border-color); 
+    border-radius: 20px; 
+    color: white; 
+    font-size: 14px; 
+}
+
+.media-btn { 
+    background: none; 
+    border: none; 
+    font-size: 20px; 
+    cursor: pointer; 
+    color: white; 
+}
+
+.send-btn { 
+    background: none; 
+    border: none; 
+    color: var(--accent-blue); 
+    font-weight: bold; 
+    cursor: pointer; 
+    font-size: 15px; 
+}
+
+/* ==========================================
+   👑 AUTHOR ADMIN DASHBOARD CARD PANELS
+   ========================================== */
+.card { 
+    background: var(--bg-surface); 
+    padding: 15px; 
+    border: 1px solid var(--border-color); 
+    border-radius: 8px; 
+    margin-bottom: 15px; 
+}
+
+.admin-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 15px; 
+}
+
+.admin-table th { 
+    display: none; /* Collapses spreadsheet on cellular devices for clean block cards */
+} 
+
+.admin-table tr { 
+    display: block; 
+    background: var(--bg-surface); 
+    border: 1px solid var(--border-color); 
+    padding: 10px; 
+    margin-bottom: 10px; 
+    border-radius: 6px; 
+}
+
+.admin-table td { 
+    display: block; 
+    text-align: right; 
+    padding: 6px 0; 
+    font-size: 13px; 
+}
+
+.admin-table td::before { 
+    content: attr(data-label); 
+    float: left; 
+    font-weight: bold; 
+    color: var(--text-muted); 
+}
+
+.admin-table button { 
+    width: 100%; 
+    margin: 4px 0; 
+    padding: 8px; 
+    border-radius: 4px; 
+    border: none; 
+    font-weight: bold; 
+    cursor: pointer; 
+}
+
+.btn-danger { background: var(--accent-red); color: white; }
+.btn-warn { background: #ffa500; color: black; }
+
+.flagged-item { 
+    background: #1a1a1a; 
+    border-left: 4px solid var(--accent-red); 
+    padding: 15px; 
+    margin: 10px 0; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+}
+
+/* ==========================================
+   🖥️ WINDOWS COMPUTER VIEWPORT DESKTOP OVERRIDES
+   ========================================== */
+@media (min-width: 768px) {
+    body { 
+        flex-direction: row; 
+    }
+    
+    .main-content { 
+        height: 100vh; 
+        order: 2; 
+    }
+    
+    /* Transforms bottom navigation bar back to an Instagram-style left vertical sidebar menu */
+    .sidebar {
+        width: 220px;
+        height: 100vh;
+    }
+}

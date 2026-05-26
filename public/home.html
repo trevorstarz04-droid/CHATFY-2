@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Prevents microscopic rendering on Android browsers -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chatfy - Workspace</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="app-body">
+    
+    <!-- Navigation Panel: Bottom Bar on Android / Left Sidebar on Windows (Instagram Layout) -->
+    <nav class="sidebar">
+        <h2 class="sidebar-logo">Chatfy</h2>
+        <ul class="nav-links">
+            <li><a href="home.html" class="active" title="Home">🏠 <span>Home</span></a></li>
+            <li><a href="services.html" title="Services">💼 <span>Services</span></a></li>
+            <li><a href="about.html" title="About">ℹ️ <span>About</span></a></li>
+            <li><a href="settings.html" title="Settings">⚙️ <span>Settings</span></a></li>
+            <li><a href="admin.html" class="admin-link" title="Admin Panel">👑 <span>Admin</span></a></li>
+            <li><a href="index.html" class="logout-btn" title="Logout">🚪 <span>Logout</span></a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Application Wrapper -->
+    <main class="main-content">
+        
+        <!-- Active Threads List Panel (Left Side on Desktop) -->
+        <section class="chat-list-pane">
+            <!-- Instagram Style Story Circle Strip (Displays Your Profile Handle) -->
+            <div class="stories-container">
+                <div class="story-avatar dynamic-status">Me</div>
+            </div>
+            
+            <!-- Privacy-First User Lookup Input Area (Crucial for 400+ User Scale) -->
+            <div class="search-bar-container">
+                <input type="text" placeholder="Type exact username + press Enter..." autocomplete="off">
+            </div>
+
+            <!-- Dynamic Chat Thread Destination List -->
+            <div class="threads-list" id="threadsList">
+                <!-- Populated dynamically by app.js when users connect -->
+            </div>
+        </section>
+
+        <!-- Active Chat Window Screen Overlay (Slides over display on Android / Displays Right Side on Windows) -->
+        <section class="chat-window" id="chatWindow">
+            <!-- WhatsApp Style Chat Header Profile Element -->
+            <div class="chat-header">
+                <div class="user-info">
+                    <!-- Touch Back Arrow Button for Android Handsets to close conversation -->
+                    <button class="mobile-back-btn" onclick="closeConversation()">←</button>
+                    <div class="avatar-circle" style="background-image: linear-gradient(45deg, #f09433, #bc1888);"></div>
+                    <div>
+                        <h3 id="activeChatName">Select a conversation</h3>
+                        <span id="activeChatStatus" class="status-text"></span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button type="button" onclick="alert('Voice calls require secure cloud servers.')">📞</button>
+                    <button type="button" onclick="alert('Video calls require webcam camera updates.')">📹</button>
+                </div>
+            </div>
+
+            <!-- Scrollable Message Logging Stream Window Viewport -->
+            <div class="message-history" id="messageHistory">
+                <p class="empty-state">Type a user's exact handle name into the box above and press **Enter** to start a secure private conversation.</p>
+            </div>
+
+            <!-- WhatsApp functional text message submission form component -->
+            <form class="message-input-area" id="messageForm">
+                <button type="button" class="media-btn" onclick="alert('File sharing requires cloud integration.')">📎</button>
+                <input type="text" id="msgInput" placeholder="Type a message..." disabled autocomplete="off">
+                <button type="button" class="media-btn" onclick="alert('Voice messages require audio hardware access.')">🎙️</button>
+                <button type="submit" class="send-btn" id="sendBtn" disabled>Send</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Connects the Socket.IO browser client script directly to your backend server -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+</body>
+</html>

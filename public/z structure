@@ -1,0 +1,12 @@
+chatfy/
+├── package.json
+├── server.js
+└── public/
+    ├── index.html
+    ├── home.html
+    ├── settings.html
+    ├── about.html
+    ├── services.html
+    ├── admin.html
+    ├── style.css
+    └── app.js

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- CRITICAL FOR ANDROID: Prevents text shrinking and enables native touch scaling -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chatfy - Login & Onboarding</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <h1 class="logo-text">Chatfy</h1>
+        
+        <!-- Login Form Dashboard -->
+        <form id="loginForm" class="auth-form">
+            <h2>Log In</h2>
+            <input type="text" placeholder="Username or Email" required autocomplete="username">
+            <input type="password" placeholder="Password" required autocomplete="current-password">
+            <button type="submit" class="btn-primary">Log In</button>
+            <p class="toggle-text">Don't have an account? <span onclick="toggleAuth()">Sign Up</span></p>
+        </form>
+
+        <!-- Android & Windows Optimized Multi-Step Register Form -->
+        <form id="registerForm" class="auth-form hidden">
+            <h2>Create Account for chatfy</h2>
+            <input type="text" id="regUser" placeholder="Choose Username" required autocomplete="username">
+            <input type="email" id="regEmail" placeholder="Email Address" required autocomplete="email">
+            <input type="password" placeholder="Create Password" required autocomplete="new-password">
+            
+            <div class="form-group">
+                <label for="regDob">Date of Birth</label>
+                <input type="date" id="regDob" required>
+            </div>
+            
+            <input type="number" id="regAge" placeholder="Your Age" required min="13" max="120">
+            <input type="text" id="regCountry" placeholder="Country (e.g. Uganda)" required>
+            <input type="text" id="regCity" placeholder="City (e.g. Kampala)" required>
+            <input type="text" id="regyvillage" placeholder="Village (e.g. Nansana)" required>
+            
+            <!-- Anti-Bot Gate -->
+            <div class="captcha-box">
+                <p>Prove you are human: <br><strong>What is <span id="num1">0</span> + <span id="num2">0</span>?</strong></p>
+                <input type="number" id="captchaAnswer" placeholder="Your Answer" required>
+            </div>
+
+            <button type="submit" class="btn-primary">Complete Registration</button>
+            <p class="toggle-text">Already have an account? <span onclick="toggleAuth()">Log In</span></p>
+        </form>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+</body>
+</html>
